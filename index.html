@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Financial Responsibility</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ========== HOME SCREEN ========== -->
+  <div id="home-screen" class="overlay-screen">
+    <div class="home-card">
+      <h1 class="home-title">Financial Responsibility</h1>
+      <p class="home-sub">Can you survive 20 weeks?</p>
+      <button class="btn primary large" onclick="startGame()">▶ Start Game</button>
+    </div>
+  </div>
+
+  <!-- ========== WEEK-START MODAL ========== -->
+  <div id="week-start-modal" class="overlay-screen hidden">
+    <div class="modal-card wide">
+      <h2 id="week-start-title">Week 1 — Buy Your Essentials</h2>
+      <p class="modal-sub">Select what you want to pay for this week.</p>
+
+      <div id="essentials-list" class="essentials-list"></div>
+
+      <div class="week-summary">
+        <div class="summary-row"><span>Current Money</span><span id="ws-money" class="money-green">$200</span></div>
+        <div class="summary-row"><span>Total Cost</span><span id="ws-cost" class="money-red">-$0</span></div>
+        <div class="summary-row summary-total"><span>After Payment</span><span id="ws-remaining">$200</span></div>
+      </div>
+
+      <button class="btn primary large" id="start-week-btn" onclick="confirmWeekStart()">Start Week ▶</button>
+    </div>
+  </div>
+
+  <!-- ========== EVENT POP-UP ========== -->
+  <div id="event-modal" class="overlay-screen hidden">
+    <div class="modal-card">
+      <div id="event-icon" class="event-icon"></div>
+      <h2 id="event-title"></h2>
+      <p id="event-message" class="event-message"></p>
+      <button class="btn primary" onclick="closeEvent()">Close</button>
+    </div>
+  </div>
+
+  <!-- ========== LOAN MODAL ========== -->
+  <div id="loan-modal" class="overlay-screen hidden">
+    <div class="modal-card wide">
+      <h2>💳 Need a Loan?</h2>
+      <p class="modal-sub">You don't have enough. Choose an option:</p>
+      <div class="loan-options">
+        <div class="loan-card">
+          <h3>Payday Loan</h3>
+          <p class="loan-amount">+$100 now</p>
+          <p class="loan-terms danger-text">Pay back $150 next week</p>
+          <button class="btn secondary" onclick="takeLoan('payday')">Accept</button>
+        </div>
+        <div class="loan-card">
+          <h3>Personal Loan</h3>
+          <p class="loan-amount">+$300 now</p>
+          <p class="loan-terms danger-text">$100/week × 4 weeks</p>
+          <button class="btn secondary" onclick="takeLoan('personal')">Accept</button>
+        </div>
+      </div>
+      <button class="btn ghost" style="margin-top:15px;" onclick="closeModal('loan-modal')">Cancel</button>
+    </div>
+  </div>
+
+  <!-- ========== GAME OVER MODAL ========== -->
+  <div id="game-over-modal" class="overlay-screen hidden" style="z-index:9999;">
+    <div class="modal-card" style="border:2px solid var(--danger);">
+      <div style="font-size:4rem;">💀</div>
+      <h1 style="color:var(--danger);margin:10px 0;">GAME OVER</h1>
+      <p id="game-over-reason" class="event-message"></p>
+      <pre id="game-over-stats" class="stats-box"></pre>
+      <button class="btn primary" onclick="goHome()">Try Again</button>
+    </div>
+  </div>
+
+  <!-- ========== VICTORY MODAL ========== -->
+  <div id="victory-modal" class="overlay-screen hidden" style="z-index:9999;">
+    <div class="modal-card" style="border:2px solid var(--success);">
+      <div style="font-size:4rem;">🏆</div>
+      <h1 style="color:var(--success);margin:10px 0;">YOU SURVIVED!</h1>
+      <p class="event-message">You made it through all 20 weeks!</p>
+      <pre id="victory-stats" class="stats-box"></pre>
+      <button class="btn primary" onclick="goHome()">Play Again</button>
+    </div>
+  </div>
+
+  <!-- ========== MAIN GAME LAYOUT ========== -->
+  <div id="game-layout" class="game-layout">
+
+    <!-- LEFT: Stock Market (25%) -->
+    <div class="panel stock-panel">
+      <div class="panel-header">
+        <span class="panel-title">📈 Stock Market</span>
+      </div>
+      <div class="stock-list" id="stock-list"></div>
+      <div class="stock-detail">
+        <div class="stock-name-row">
+          <span id="selected-stock-name">Select a Stock</span>
+          <span id="selected-stock-shares-badge" class="shares-badge hidden">0 shares</span>
+        </div>
+        <canvas id="stock-canvas" width="280" height="130"></canvas>
+        <div class="stock-price-row">
+          <span>Price: <strong id="current-stock-price">—</strong></span>
+          <span>Shares: <strong id="current-stock-shares">0</strong></span>
+        </div>
+        <div class="trade-btns">
+          <button class="btn success" id="buy-btn" onclick="buyStock()">Buy (1)</button>
+          <button class="btn danger-btn" id="sell-btn" onclick="sellStock()">Sell (1)</button>
+        </div>
+      </div>
+
+      <!-- Job Market -->
+      <div class="job-section-divider"></div>
+      <div class="job-panel-section">
+        <div class="left-section-title">💼 Your Job</div>
+        <div id="current-job-card" class="current-job-display"></div>
+      </div>
+      <div class="job-panel-section">
+        <div class="left-section-title">📋 Job Offers</div>
+        <div id="job-offers-list"></div>
+      </div>
+    </div>
+
+    <!-- CENTER: Main Dashboard (50%) -->
+    <div class="panel main-panel">
+
+      <!-- Timer -->
+      <div class="timer-bar-wrap">
+        <div class="timer-labels">
+          <span>Week <strong id="week">1</strong> / 20</span>
+          <span id="time-left-display">30</span>s
+        </div>
+        <div class="timer-track">
+          <div id="week-timer-bar" class="timer-fill"></div>
+        </div>
+      </div>
+
+      <!-- Money -->
+      <div class="money-card" id="money-card">
+        <div class="money-label">CASH</div>
+        <div class="money-value">$<span id="money">500</span></div>
+        <div class="money-income">Income: $<span id="income-amt">250</span>/week</div>
+      </div>
+
+      <!-- Savings -->
+      <div class="savings-card">
+        <div class="savings-label">SAVINGS <span class="savings-interest">+$1/week</span></div>
+        <div class="savings-value">$<span id="savings">0</span></div>
+        <div class="savings-controls">
+          <input id="savings-amount" type="number" min="1" placeholder="$" class="savings-input">
+          <button class="btn secondary small" onclick="depositSavings()">Deposit</button>
+          <button class="btn secondary small" onclick="withdrawSavings()">Withdraw</button>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="actions-area">
+        <!-- Buy Happiness -->
+        <div class="action-card">
+          <div class="action-row">
+            <input id="happiness-amount" type="number" min="1" placeholder="$ Amt" class="action-input">
+            <button id="btn-happiness" class="btn happiness-btn" onclick="buyHappiness()">
+              💛 Buy Happiness ($1=1%)
+            </button>
+          </div>
+        </div>
+
+        <!-- Gamble -->
+        <div class="action-card">
+          <div class="action-row">
+            <input id="gamble-amount" type="number" min="1" placeholder="$ Amt" class="action-input">
+            <button id="btn-gamble" class="btn gamble-btn" onclick="doGamble()">
+              🎲 Gamble (Take Chances?)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="story" class="story-log"></div>
+
+      <div style="display:flex; justify-content:flex-end; margin-top:auto; padding-top:12px;">
+        <button class="btn ghost small" onclick="goHome()" style="opacity:0.6;">← Return to Home</button>
+      </div>
+    </div>
+
+    <!-- RIGHT: Survival Stats (25%) -->
+    <div class="panel stats-panel">
+      <div class="stat-bars-top">
+        <div class="vertical-meter">
+          <div class="vbar-track">
+            <div id="hunger-bar" class="vbar-fill"></div>
+          </div>
+          <div class="vbar-value"><span id="hunger-val">100</span>%</div>
+          <div class="vbar-label">Hunger</div>
+          <div class="vbar-desc">Pay for Groceries each week</div>
+        </div>
+        <div class="vertical-meter">
+          <div class="vbar-track">
+            <div id="happiness-bar" class="vbar-fill happiness-fill"></div>
+          </div>
+          <div class="vbar-value"><span id="happiness-val">100</span>%</div>
+          <div class="vbar-label">Happiness</div>
+          <div class="vbar-desc">Buy Happiness to maintain</div>
+        </div>
+        <div class="vertical-meter">
+          <div class="vbar-track" style="position:relative;">
+            <div id="job-bar" class="vbar-fill job-fill"></div>
+            <div id="job-threshold-line" class="vbar-threshold"></div>
+          </div>
+          <div class="vbar-value"><span id="job-val">100</span>%</div>
+          <div class="vbar-label">Job</div>
+          <div class="vbar-desc" id="job-dep-desc">Pay Transport & Phone</div>
+        </div>
+      </div>
+      <p id="rent-warning" class="rent-warning"></p>
+    </div>
+
+  </div><!-- end game-layout -->
+
+  <script src="game.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,888 @@
+:root {
+    --bg: #0c0e1a;
+    --bg-panel: rgba(255, 255, 255, 0.04);
+    --border: rgba(255, 255, 255, 0.09);
+    --accent: #8b5cf6;
+    --accent-hover: #7c3aed;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --yellow: #fbbf24;
+    --text: #f1f5f9;
+    --muted: #64748b;
+    --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    --radius: 16px;
+    --radius-sm: 10px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ===================== OVERLAY SCREENS ===================== */
+.overlay-screen {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.82);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.overlay-screen.hidden {
+    display: none;
+}
+
+/* ===================== HOME SCREEN ===================== */
+.home-card {
+    text-align: center;
+    padding: 60px 50px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    max-width: 500px;
+}
+
+.home-title {
+    font-size: 3rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #a78bfa, #60a5fa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 12px;
+    line-height: 1.1;
+}
+
+.home-sub {
+    color: var(--muted);
+    font-size: 1.1rem;
+    margin-bottom: 36px;
+}
+
+/* ===================== MODAL CARDS ===================== */
+.modal-card {
+    background: #111827;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px;
+    max-width: 440px;
+    width: 90%;
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+.modal-card.wide {
+    max-width: 580px;
+}
+
+.modal-sub {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin: 6px 0 20px;
+}
+
+.event-icon {
+    font-size: 3.5rem;
+    margin-bottom: 8px;
+}
+
+.event-message {
+    color: #cbd5e1;
+    font-size: 1rem;
+    margin: 10px 0 24px;
+    line-height: 1.6;
+}
+
+.stats-box {
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    font-size: 0.85rem;
+    text-align: left;
+    margin-bottom: 20px;
+    white-space: pre-line;
+    line-height: 1.7;
+}
+
+/* ===================== ESSENTIALS LIST ===================== */
+.essentials-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.essential-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.essential-row:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.essential-row input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: var(--accent);
+}
+
+.essential-icon {
+    font-size: 1.3rem;
+}
+
+.essential-info {
+    flex: 1;
+}
+
+.essential-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.essential-desc {
+    font-size: 0.75rem;
+    color: var(--muted);
+}
+
+.essential-cost {
+    font-weight: 700;
+    color: var(--warning);
+    font-size: 0.95rem;
+}
+
+.essential-row.unaffordable {
+    opacity: 0.4;
+}
+
+/* Week Summary */
+.week-summary {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 16px;
+    font-size: 0.95rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.summary-row:last-child {
+    border-bottom: none;
+}
+
+.summary-total {
+    background: rgba(255, 255, 255, 0.05);
+    font-weight: 700;
+}
+
+.money-green {
+    color: var(--success);
+    font-weight: 700;
+}
+
+.money-red {
+    color: var(--danger);
+    font-weight: 700;
+}
+
+.danger-text {
+    color: var(--danger);
+    font-size: 0.85rem;
+    margin-top: 4px;
+}
+
+/* ===================== LOAN MODAL ===================== */
+.loan-options {
+    display: flex;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.loan-card {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 18px;
+    text-align: center;
+}
+
+.loan-card h3 {
+    margin-bottom: 8px;
+}
+
+.loan-amount {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--success);
+    margin-bottom: 4px;
+}
+
+.loan-terms {
+    margin-bottom: 14px;
+}
+
+/* ===================== GAME LAYOUT ===================== */
+.game-layout {
+    display: grid;
+    grid-template-columns: 25% 1fr 25%;
+    min-height: 100vh;
+    gap: 0;
+}
+
+/* ===================== PANELS ===================== */
+.panel {
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    border-right: 1px solid var(--border);
+}
+
+.panel:last-child {
+    border-right: none;
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.panel-title {
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+/* ===================== STOCK MARKET ===================== */
+.stock-panel {
+    background: #0a0c18;
+}
+
+.stock-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.stock-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: background 0.15s;
+}
+
+.stock-item:hover,
+.stock-item.active {
+    background: rgba(139, 92, 246, 0.2);
+    border-color: var(--accent);
+}
+
+.stock-item .stock-price {
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.stock-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.stock-name-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.shares-badge {
+    background: var(--accent);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+}
+
+.shares-badge.hidden {
+    display: none;
+}
+
+#stock-canvas {
+    width: 100%;
+    border-radius: var(--radius-sm);
+    background: rgba(0, 0, 0, 0.4);
+    display: block;
+}
+
+.stock-price-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.trade-btns {
+    display: flex;
+    gap: 8px;
+}
+
+/* ===================== MAIN PANEL ===================== */
+.main-panel {
+    background: var(--bg);
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Timer */
+.timer-bar-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.timer-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.timer-track {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.timer-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, var(--accent), #60a5fa);
+    border-radius: 4px;
+    transition: width 1s linear;
+}
+
+/* Money Card */
+.money-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    text-align: center;
+    transition: background 0.3s, border-color 0.3s;
+}
+
+.money-card.negative {
+    background: rgba(239, 68, 68, 0.12);
+    border-color: var(--danger);
+}
+
+.money-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+.money-value {
+    font-size: 2.8rem;
+    font-weight: 800;
+    margin: 4px 0;
+}
+
+.money-income {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+/* Savings Card */
+.savings-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    text-align: center;
+}
+
+.savings-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+.savings-interest {
+    color: var(--success);
+    font-size: 0.7rem;
+    margin-left: 6px;
+}
+
+.savings-value {
+    font-size: 2rem;
+    font-weight: 800;
+    margin: 6px 0 12px;
+}
+
+.savings-controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+}
+
+.savings-input {
+    width: 80px;
+    padding: 7px 10px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    text-align: center;
+    outline: none;
+}
+
+.savings-input:focus {
+    border-color: var(--accent);
+}
+
+/* Action Buttons */
+.actions-area {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.action-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.action-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.action-input {
+    flex: 1;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    width: 100%;
+}
+
+.action-select {
+    flex: 1.5;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    cursor: pointer;
+}
+
+.happiness-btn {
+    background: linear-gradient(135deg, #d97706, #f59e0b);
+    color: #000;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 10px;
+    border-radius: var(--radius-sm);
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+    flex: 1.5;
+    white-space: nowrap;
+}
+
+.happiness-btn:hover:not(:disabled) {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+.gamble-btn {
+    background: linear-gradient(135deg, #7c3aed, #9333ea);
+    color: white;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 10px;
+    border-radius: var(--radius-sm);
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+    flex: 1.5;
+    white-space: nowrap;
+}
+
+.gamble-btn:hover:not(:disabled) {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+button:disabled,
+.btn.disabled {
+    opacity: 0.35 !important;
+    cursor: not-allowed !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.story-log {
+    font-size: 0.85rem;
+    color: var(--muted);
+    min-height: 40px;
+    text-align: center;
+    padding: 10px;
+    border-radius: var(--radius-sm);
+    background: transparent;
+}
+
+/* ===================== STATS PANEL ===================== */
+.stats-panel {
+    background: #0a0c18;
+}
+
+.stat-bars-top {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    flex: 1;
+    align-items: flex-end;
+    height: 320px;
+}
+
+.vertical-meter {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    height: 100%;
+}
+
+.vbar-track {
+    flex: 1;
+    width: 36px;
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 8px;
+    display: flex;
+    align-items: flex-end;
+    /* bars grow from bottom */
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+.vbar-fill {
+    width: 100%;
+    background: var(--success);
+    border-radius: 6px;
+    transition: height 0.4s ease, background 0.4s ease;
+}
+
+.happiness-fill {
+    background: var(--yellow);
+}
+
+.job-fill {
+    background: var(--accent);
+}
+
+.vbar-value {
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.vbar-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.vbar-desc {
+    font-size: 0.68rem;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.3;
+}
+
+.rent-warning {
+    color: var(--danger);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-align: center;
+    min-height: 18px;
+}
+
+/* ===================== BUTTONS ===================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+    text-decoration: none;
+}
+
+.btn.primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+    color: white;
+    box-shadow: 0 4px 14px rgba(139, 92, 246, 0.4);
+}
+
+.btn.primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(139, 92, 246, 0.6);
+}
+
+.btn.secondary {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.btn.secondary:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.btn.success {
+    background: linear-gradient(135deg, #059669, #10b981);
+    color: white;
+}
+
+.btn.danger-btn {
+    background: linear-gradient(135deg, #dc2626, #ef4444);
+    color: white;
+}
+
+.btn.ghost {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+}
+
+.btn.ghost:hover:not(:disabled) {
+    border-color: var(--text);
+    color: var(--text);
+}
+
+.btn.large {
+    font-size: 1.1rem;
+    padding: 14px 36px;
+}
+
+.btn.small {
+    font-size: 0.8rem;
+    padding: 6px 12px;
+}
+
+/* ===================== JOB PANEL ===================== */
+.stock-panel {
+    overflow-y: auto;
+}
+
+.job-section-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 4px 0;
+}
+
+.job-panel-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.left-section-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0 2px;
+}
+
+/* Current job display */
+.current-job-display {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-size: 0.82rem;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.cjd-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cjd-label {
+    color: var(--muted);
+}
+
+.cjd-val {
+    font-weight: 700;
+}
+
+.cjd-good {
+    color: var(--success);
+}
+
+.cjd-bad {
+    color: var(--danger);
+}
+
+.cjd-neutral {
+    color: var(--muted);
+}
+
+/* Job offer cards */
+.job-offers-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.job-offer-card {
+    background: rgba(139, 92, 246, 0.08);
+    border: 1px solid rgba(139, 92, 246, 0.28);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-size: 0.82rem;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.job-offer-title {
+    font-weight: 800;
+    font-size: 0.88rem;
+    color: #a78bfa;
+}
+
+.job-offer-stat {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+}
+
+.job-offer-stat .jstat-val {
+    font-weight: 600;
+    color: var(--text);
+}
+
+.jstat-good {
+    color: var(--success) !important;
+}
+
+.jstat-bad {
+    color: var(--danger) !important;
+}
+
+.job-offer-expires {
+    font-size: 0.7rem;
+    color: var(--muted);
+    text-align: right;
+}
+
+.job-offer-locked {
+    font-size: 0.74rem;
+    color: var(--danger);
+    text-align: center;
+}
+
+.no-offers-msg {
+    color: var(--muted);
+    font-size: 0.8rem;
+    text-align: center;
+    padding: 8px 0;
+}
+
+/* Red threshold line on job dependability bar */
+.vbar-threshold {
+    position: absolute;
+    left: -5px;
+    right: -5px;
+    height: 3px;
+    background: var(--danger);
+    border-radius: 2px;
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.9);
+    pointer-events: none;
+    transition: bottom 0.4s ease;
+    z-index: 2;
+}
+
+.vbar-threshold::before {
+    content: '◀';
+    position: absolute;
+    left: -12px;
+    top: -6px;
+    font-size: 0.6rem;
+    color: var(--danger);
+}
